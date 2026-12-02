@@ -3,7 +3,7 @@ use axum::{
     extract::{Path, Query, State},
     http::{HeaderMap, StatusCode},
 };
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::FromRow;
@@ -45,7 +45,8 @@ pub struct ModerationReport {
     category: String,
     context: Option<String>,
     idempotency_key: Option<String>,
-    created_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    created_at: Timestamp,
 }
 
 #[derive(Debug, Serialize, FromRow)]
@@ -57,8 +58,10 @@ pub struct ModerationCase {
     state: CaseState,
     opened_by: Uuid,
     resolution_note: Option<String>,
-    created_at: DateTime<Utc>,
-    updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    updated_at: Timestamp,
     version: i64,
 }
 
@@ -124,7 +127,8 @@ pub struct ModerationMe {
 pub struct RestrictionRecord {
     scope: RestrictionScope,
     reason: Option<String>,
-    updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    updated_at: Timestamp,
     version: i64,
 }
 
@@ -149,7 +153,8 @@ pub struct AuditEvent {
     new_state: Option<String>,
     case_id: Option<Uuid>,
     correlation_id: Option<String>,
-    created_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    created_at: Timestamp,
 }
 
 #[derive(Debug, Deserialize)]

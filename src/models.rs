@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, Type};
 use uuid::Uuid;
@@ -13,8 +13,10 @@ pub struct Profile {
     pub bio: Option<String>,
     pub avatar_media_id: Option<Uuid>,
     pub visibility: Visibility,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub updated_at: Timestamp,
     pub version: i64,
 }
 
@@ -34,8 +36,10 @@ pub struct MediaAsset {
     pub owner_id: Uuid,
     pub url: String,
     pub content_type: String,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub updated_at: Timestamp,
     pub version: i64,
 }
 
@@ -63,8 +67,10 @@ pub struct PostRow {
     pub author_id: Uuid,
     pub body: String,
     pub visibility: Visibility,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub updated_at: Timestamp,
     pub version: i64,
 }
 
@@ -82,7 +88,7 @@ pub struct Post {
 pub struct SavedPost {
     #[serde(flatten)]
     pub post: Post,
-    pub saved_at: DateTime<Utc>,
+    pub saved_at: Timestamp,
 }
 
 #[derive(Debug, Deserialize)]
@@ -107,9 +113,11 @@ pub struct Comment {
     pub body: String,
     #[sqlx(default)]
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub deleted_at: Option<DateTime<Utc>>,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    pub deleted_at: Option<jiff_sqlx::Timestamp>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub updated_at: Timestamp,
     pub version: i64,
 }
 
@@ -182,7 +190,8 @@ pub struct VoteSummary {
 pub struct FollowEdge {
     pub follower_id: Uuid,
     pub followed_id: Uuid,
-    pub created_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
 }
 
 #[derive(Debug, Serialize, FromRow)]
@@ -190,7 +199,8 @@ pub struct FollowEdge {
 pub struct FollowRequest {
     pub requester_id: Uuid,
     pub target_id: Uuid,
-    pub created_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
 }
 
 #[derive(Debug, Serialize, FromRow)]
@@ -198,22 +208,26 @@ pub struct FollowRequest {
 pub struct FollowApproval {
     pub requester_id: Uuid,
     pub target_id: Uuid,
-    pub approved_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub approved_at: Timestamp,
 }
 
 #[derive(Debug, Serialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct UserSafetyRelationship {
     pub user_id: Uuid,
-    pub created_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
 }
 
 #[derive(Debug, Serialize, FromRow)]
 #[serde(rename_all = "camelCase")]
 pub struct ConversationRow {
     pub id: Uuid,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub updated_at: Timestamp,
     pub version: i64,
 }
 
@@ -238,8 +252,10 @@ pub struct MessageRow {
     pub conversation_id: Uuid,
     pub author_id: Uuid,
     pub body: Option<String>,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub created_at: Timestamp,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    pub updated_at: Timestamp,
     pub version: i64,
 }
 
@@ -257,7 +273,7 @@ pub struct PinnedMessage {
     #[serde(flatten)]
     pub message: Message,
     pub pinned_by: Uuid,
-    pub pinned_at: DateTime<Utc>,
+    pub pinned_at: Timestamp,
 }
 
 #[derive(Debug, Deserialize)]
