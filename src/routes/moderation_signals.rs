@@ -3,7 +3,7 @@ use axum::{
     extract::{Query, State},
     http::HeaderMap,
 };
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use sqlx::{FromRow, Type};
@@ -43,7 +43,7 @@ pub struct CreateSignal {
     model_version: Option<String>,
     evidence: Option<Value>,
     idempotency_key: String,
-    observed_at: Option<DateTime<Utc>>,
+    observed_at: Option<Timestamp>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, FromRow)]
@@ -61,10 +61,12 @@ pub struct ModerationSignal {
     model_version: Option<String>,
     evidence: Value,
     idempotency_key: String,
-    observed_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    observed_at: Timestamp,
     ingested_by: Uuid,
     correlation_id: Option<String>,
-    created_at: DateTime<Utc>,
+    #[sqlx(try_from = "jiff_sqlx::Timestamp")]
+    created_at: Timestamp,
 }
 
 #[derive(Debug, Deserialize)]
@@ -126,7 +128,7 @@ pub async fn create_signal(
     .await?;
 
     let observed_at_was_supplied = input.observed_at.is_some();
-    let observed_at = input.observed_at.unwrap_or_else(Utc::now);
+    let observed_at = input.observed_at.unwrap_or_else(Timestamp::now);
     let correlation = correlation_id(&headers)?;
     let signal_id = Uuid::new_v4();
     let mut transaction = state.pool.begin().await?;
@@ -147,7 +149,7 @@ pub async fn create_signal(
     .bind(model_version)
     .bind(&evidence)
     .bind(idempotency_key)
-    .bind(observed_at)
+    .bind(jiff_sqlx::Timestamp::from(observed_at))
     .bind(actor.context.user_id.0)
     .bind(correlation.as_deref())
     .fetch_optional(&mut *transaction)

@@ -1,4 +1,3 @@
-use chrono::{DateTime, Utc};
 use serde::Serialize;
 use serde_json::Value;
 use sqlx::{Postgres, Transaction};
@@ -53,8 +52,8 @@ pub(crate) async fn load_target_snapshot(
                     String,
                     Visibility,
                     PostAudience,
-                    DateTime<Utc>,
-                    DateTime<Utc>,
+                    jiff_sqlx::Timestamp,
+                    jiff_sqlx::Timestamp,
                     i64,
                 ),
             >(
@@ -88,8 +87,8 @@ pub(crate) async fn load_target_snapshot(
                         author_id,
                         body,
                         visibility,
-                        created_at,
-                        updated_at,
+                        created_at: created_at.into(),
+                        updated_at: updated_at.into(),
                         version,
                     },
                     audience,
