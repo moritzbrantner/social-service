@@ -43,7 +43,7 @@ jobs:
               print(f"allow-skipped={json.dumps([job for job, active in selected.items() if not active])}", file=output)
 
   rust:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87
@@ -56,7 +56,7 @@ jobs:
       - run: cargo test --locked --all-targets --all-features
 
   database:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     services:
       postgres:
         image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
@@ -82,7 +82,7 @@ jobs:
       - run: cargo test --locked --tests -- --ignored --nocapture
 
   typescript:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     defaults:
       run:
         working-directory: sdk/typescript
@@ -99,7 +99,7 @@ jobs:
       - run: npm test
 
   landscape:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87
@@ -166,7 +166,7 @@ jobs:
           report-path: .artifacts/coding-tooling/conformance.json
 
   load-smoke:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
