@@ -52,7 +52,9 @@ export function createTrustedModerationClient(options: TrustedModerationClientOp
     me: () => request<ModerationMe>("/v1/moderation/me"),
     cases: (state?: ModerationCaseState, limit = 50) => {
       const params = new URLSearchParams({ limit: String(limit) });
-      if (state) params.set("state", state);
+      if (state) {
+        params.set("state", state);
+      }
       return request<ModerationCase[]>(`/v1/moderation/cases?${params}`);
     },
     ingestSignal: (input: CreateModerationSignalInput) =>
@@ -62,11 +64,21 @@ export function createTrustedModerationClient(options: TrustedModerationClientOp
       }),
     signals: (query: ModerationSignalQuery = {}) => {
       const params = new URLSearchParams({ limit: String(query.limit ?? 50) });
-      if (query.targetType) params.set("targetType", query.targetType);
-      if (query.targetId) params.set("targetId", query.targetId);
-      if (query.caseId) params.set("caseId", query.caseId);
-      if (query.minimumSeverity) params.set("minimumSeverity", query.minimumSeverity);
-      if (query.source) params.set("source", query.source);
+      if (query.targetType) {
+        params.set("targetType", query.targetType);
+      }
+      if (query.targetId) {
+        params.set("targetId", query.targetId);
+      }
+      if (query.caseId) {
+        params.set("caseId", query.caseId);
+      }
+      if (query.minimumSeverity) {
+        params.set("minimumSeverity", query.minimumSeverity);
+      }
+      if (query.source) {
+        params.set("source", query.source);
+      }
       return request<ModerationSignal[]>(`/v1/moderation/signals?${params}`);
     },
     setCaseState: (caseId: Id, state: ModerationCaseState, resolutionNote?: string | null) =>
