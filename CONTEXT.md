@@ -88,6 +88,6 @@ The documented social backlog includes reposts/quote-post structure, mentions pl
 - `docs/groups-and-commands.md`: group/chat ownership and structured command boundary.
 - `docs/moderation-signals.md`: non-authoritative safety-signal boundary.
 - `pages/`: static GitHub Pages product concept using mock data only; not runtime/client code.
-- `.coding-tooling.json` and `.conventions/`: deterministic repository validation contract.
+- `.coding-tooling.json` and `conventions.json`: deterministic repository validation contract.
 
 Open issues should describe genuinely outstanding work. Completed foundation epics should be closed rather than retained as an alternative roadmap.

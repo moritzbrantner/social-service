@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Follow the committed `.conventions/` snapshot selected by `conventions.json` and locked by `conventions.lock.json`. Refresh that snapshot through `coding-tooling`; do not silently substitute live convention content during ordinary repository work.
+Follow the shared conventions that `conventions.json` selects: read the current rules in `coding-agent-conventions` (`coding-tooling conventions resolve` lists them; no copy is kept here).
 
 Repository-specific decisions:
 
