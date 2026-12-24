@@ -3,9 +3,9 @@
   "kind": "coding-tooling-test-coverage-snapshot",
   "repository": {
     "fullName": "moritzbrantner/social-service",
-    "revision": "0ab1aa6b54165779234f87e0d91f02d1e13602a4"
+    "revision": "9f8b28227b2f06316d7f8962475321289407ee4e"
   },
-  "generatedAt": "2026-12-23T06:18:31.000Z",
+  "generatedAt": "2026-12-24T02:04:26.000Z",
   "producer": {
     "id": "coding-tooling",
     "protocolVersion": 1
